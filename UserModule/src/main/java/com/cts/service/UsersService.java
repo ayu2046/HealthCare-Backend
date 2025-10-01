@@ -1,5 +1,7 @@
 package com.cts.service;
 
-public class UsersService {
+import com.cts.entity.Users;
 
+public interface UsersService {
+    Users registerUser(Users user);
 }
