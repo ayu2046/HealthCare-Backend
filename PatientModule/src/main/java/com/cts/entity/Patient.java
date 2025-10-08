@@ -16,6 +16,13 @@ public class Patient {
     private String medicalHistory;
     private String allergies;
     private String homeAddress;
+    
+	@Override
+	public String toString() {
+		return "Patient [id=" + id + ", bloodType=" + bloodType + ", emergencyContact=" + emergencyContact
+				+ ", medicalHistory=" + medicalHistory + ", allergies=" + allergies + ", homeAddress=" + homeAddress
+				+ "]";
+	}
 	public Long getId() {
 		return id;
 	}

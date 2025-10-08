@@ -6,27 +6,44 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.cts.entity.Patient;
+import com.cts.exception.PatientNotFoundException;
 import com.cts.repository.PatientRepository;
 
 @Service
 public class PatientService {
     @Autowired
-    private PatientRepository repository;
+    private PatientRepository pRepo;;
 
-    public Patient savePatient(Patient patient) {
-        return repository.save(patient);
+    public Patient addPatient(Patient patient) {
+        return pRepo.save(patient);
     }
 
-    public Patient updatePatient(Long id, Patient updatedPatient) {
-        Patient patient = repository.findById(id).orElseThrow();
-        patient.setBloodType(updatedPatient.getBloodType());
-        patient.setEmergencyContact(updatedPatient.getEmergencyContact());
-        patient.setMedicalHistory(updatedPatient.getMedicalHistory());
-        patient.setAllergies(updatedPatient.getAllergies());
-        patient.setHomeAddress(updatedPatient.getHomeAddress());
-        return repository.save(patient);
-    }
     public List<Patient> getAllPatients() {
-        return repository.findAll();
+        return pRepo.findAll();
     }
+    
+    public Patient getPatientById(long id) {
+		Patient patient = pRepo.findById(id).orElse(null);
+		if(patient==null)
+			  throw new PatientNotFoundException ("Patient "+id+" is not found");
+		return patient;
+	}
+    
+    public Patient updatePatient(Patient patient, long id) {
+		Patient existingPatient = pRepo.findById(id).orElse(null);
+		if(existingPatient==null)
+		   return null;  // id not present
+		patient.setId(id);
+		return pRepo.save(patient); // update existing record
+	}
 }
+
+
+
+
+
+
+
+
+
+
