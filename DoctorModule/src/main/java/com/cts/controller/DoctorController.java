@@ -25,11 +25,16 @@ public class DoctorController {
         return doctorService.getAllDoctors();
     }
 
+    @PutMapping("/{id}")
+    public Doctor updateDoctor(@PathVariable int id, @RequestBody Doctor doctor) {
+        return doctorService.updateDoctor(id, doctor);
+    }
+
     @GetMapping("/{id}")
     public Doctor getDoctorById(@PathVariable int id) {
         return doctorService.getDoctorById(id);
     }
-
+    
     @GetMapping("/specialization/{specialization}")
     public List<Doctor> getDoctorsBySpecialization(@PathVariable String specialization) {
         return doctorService.getDoctorsBySpecialization(specialization);
