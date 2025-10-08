@@ -47,26 +47,19 @@ public class DoctorController {
 	}
     
     @PutMapping("/{id}")
-    @Operation(
-        summary = "Update doctor by ID",
-        description = "Updates the details of a doctor based on the provided ID"
+    @Operation(summary = "Update doctor by ID",description = "Updates the details of a doctor based on the provided ID"
     )
     public ResponseEntity<?> updateDoctorById(@PathVariable int id, @RequestBody Doctor updatedDoctor) {
         Doctor doctor = doctorService.updateDoctorById(id, updatedDoctor);
         return new ResponseEntity<Doctor>(doctor, HttpStatus.OK);
     }
 
-    @PutMapping("/{id}")
-    public Doctor updateDoctor(@PathVariable int id, @RequestBody Doctor doctor) {
-        return doctorService.updateDoctor(id, doctor);
-    }
-
-    @GetMapping("/{id}")
-<<<<<<< HEAD
-    @Operation( summary = "Get Doctor by Id", description = "Returns the Doctor by Id" )
+    
 //    public Doctor getDoctorById(@PathVariable int id) {
 //        return doctorService.getDoctorById(id);
 //    }
+    @GetMapping("/{id}")
+    @Operation( summary = "Get Doctor by Id", description = "Returns the Doctor by Id" )
     public ResponseEntity<?> getDoctorById(@PathVariable int id) {
     	Doctor doctor = doctorService.getDoctorById(id);
 		return new ResponseEntity<Doctor>(doctor, HttpStatus.OK);
@@ -76,12 +69,6 @@ public class DoctorController {
 //    public List<Doctor> getDoctorsBySpecialization(@PathVariable String specialization) {
 //        return doctorService.getDoctorsBySpecialization(specialization);
 //    }
-=======
-    public Doctor getDoctorById(@PathVariable int id) {
-        return doctorService.getDoctorById(id);
-    }
-    
->>>>>>> 88000052c8b6eeb5fb28b03636594b7c1c5e2280
     @GetMapping("/specialization/{specialization}")
     @Operation( summary = "Get Doctor by specialization", description = "Returns doctor list with the specialization" )
     public ResponseEntity<?> getDoctorsBySpecialization(@PathVariable String specialization) {
@@ -96,8 +83,8 @@ public class DoctorController {
 //    }
     @GetMapping("/available/{day}")
     @Operation( summary = "Get Doctors by availability days", description = "Returns doctors list by available days" )
-    public ResponseEntity<?> getDoctorsByAvailableDay(@PathVariable String specialization) {
-    	Doctor doctor = doctorService.getDoctorsBySpecialization(specialization);
+    public ResponseEntity<?> getDoctorsByAvailableDay(@PathVariable String day) {
+    	Doctor doctor = doctorService.getDoctorsByAvailableDay(day);
 		return new ResponseEntity<Doctor>(doctor, HttpStatus.OK);
 	}
 

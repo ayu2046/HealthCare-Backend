@@ -11,7 +11,7 @@ public interface DoctorRepository extends JpaRepository<Doctor, Integer> {
     Doctor findBySpecialization(String specialization);
 
     @Query("SELECT d FROM Doctor d WHERE d.availableDays LIKE %?1%")
-    List<Doctor> findByAvailableDay(String day);
+    Doctor findByAvailableDay(String day);
 
     @Query("SELECT d FROM Doctor d WHERE d.licenseNo = ?1")
     Doctor findByLicenseNo(String licenseNo);
