@@ -1,13 +1,13 @@
-package com.cts;
+package com.example.demo;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class UserModuleApplication {
+public class AdminApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(UserModuleApplication.class, args);
+		SpringApplication.run(AdminApplication.class, args);
 	}
 
 }

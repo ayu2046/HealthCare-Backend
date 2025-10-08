@@ -56,7 +56,13 @@ public class DoctorController {
         return new ResponseEntity<Doctor>(doctor, HttpStatus.OK);
     }
 
+    @PutMapping("/{id}")
+    public Doctor updateDoctor(@PathVariable int id, @RequestBody Doctor doctor) {
+        return doctorService.updateDoctor(id, doctor);
+    }
+
     @GetMapping("/{id}")
+<<<<<<< HEAD
     @Operation( summary = "Get Doctor by Id", description = "Returns the Doctor by Id" )
 //    public Doctor getDoctorById(@PathVariable int id) {
 //        return doctorService.getDoctorById(id);
@@ -70,6 +76,12 @@ public class DoctorController {
 //    public List<Doctor> getDoctorsBySpecialization(@PathVariable String specialization) {
 //        return doctorService.getDoctorsBySpecialization(specialization);
 //    }
+=======
+    public Doctor getDoctorById(@PathVariable int id) {
+        return doctorService.getDoctorById(id);
+    }
+    
+>>>>>>> 88000052c8b6eeb5fb28b03636594b7c1c5e2280
     @GetMapping("/specialization/{specialization}")
     @Operation( summary = "Get Doctor by specialization", description = "Returns doctor list with the specialization" )
     public ResponseEntity<?> getDoctorsBySpecialization(@PathVariable String specialization) {
