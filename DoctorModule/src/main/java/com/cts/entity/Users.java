@@ -1,85 +1,47 @@
 package com.cts.entity;
- 
-import jakarta.persistence.Column;
-import jakarta.persistence.DiscriminatorColumn;
-import jakarta.persistence.DiscriminatorType;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import jakarta.persistence.Inheritance;
-import jakarta.persistence.InheritanceType;
-import jakarta.persistence.Table;
- 
+
 @Entity
-//@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-//@DiscriminatorColumn(name="user_type",discriminatorType = DiscriminatorType.STRING)
-@Table(name="users")
 public class Users {
-	@Id
-	@Column(name="email_id",nullable = false)
-private String emailId;
-private String password;
-private String name;
-private String dateOfBirth;
-private String gender;
-private String phoneNumber;
-private String address;
-private String avatar;
-private boolean status;
-public String getEmailId() {
-	return emailId;
+
+    @Id
+    private String email;
+    private String name;
+    private String password;
+    private String role;
+
+    // Getters and Setters
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
 }
-public void setEmailId(String emailId) {
-	this.emailId = emailId;
-}
-public String getPassword() {
-	return password;
-}
-public void setPassword(String password) {
-	this.password = password;
-}
-public String getName() {
-	return name;
-}
-public void setName(String name) {
-	this.name = name;
-}
-public String getDateOfBirth() {
-	return dateOfBirth;
-}
-public void setDateOfBirth(String dateOfBirth) {
-	this.dateOfBirth = dateOfBirth;
-}
-public String getGender() {
-	return gender;
-}
-public void setGender(String gender) {
-	this.gender = gender;
-}
-public String getPhoneNumber() {
-	return phoneNumber;
-}
-public void setPhoneNumber(String phoneNumber) {
-	this.phoneNumber = phoneNumber;
-}
-public String getAddress() {
-	return address;
-}
-public void setAddress(String address) {
-	this.address = address;
-}
-public String getAvatar() {
-	return avatar;
-}
-public void setAvatar(String avatar) {
-	this.avatar = avatar;
-}
-public boolean isStatus() {
-	return status;
-}
-public void setStatus(boolean status) {
-	this.status = status;
-}
- 
-}
- 
- 

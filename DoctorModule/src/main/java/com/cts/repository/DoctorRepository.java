@@ -1,6 +1,5 @@
 package com.cts.repository;
 
-
 import com.cts.entity.Doctor;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -9,7 +8,7 @@ import java.util.List;
 public interface DoctorRepository extends JpaRepository<Doctor, Integer> {
 
     @Query("SELECT d FROM Doctor d WHERE d.specialization = ?1")
-    List<Doctor> findBySpecialization(String specialization);
+    Doctor findBySpecialization(String specialization);
 
     @Query("SELECT d FROM Doctor d WHERE d.availableDays LIKE %?1%")
     List<Doctor> findByAvailableDay(String day);
