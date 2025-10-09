@@ -4,6 +4,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.cts.entity.Users;
 import com.cts.repository.UsersRepository;
+import com.cts.exception.UsersNotFoundException;
+import com.cts.exception.EmailAlreadyExistsException;
 
 @Service
 public class UsersServiceImpl implements UsersService {
@@ -14,24 +16,23 @@ public class UsersServiceImpl implements UsersService {
     @Override
     public Users registerUser(Users user) {
         if (userRepository.existsByEmailId(user.getEmailId())) {
-            throw new RuntimeException("User already exists with email: " + user.getEmailId());
+            throw new EmailAlreadyExistsException("User already exists with email: " + user.getEmailId());
         }
         user.setStatus(true); // default status on registration
         return userRepository.save(user);
     }
-    
+
     @Override
     public Users getUserByEmail(String emailId) {
         return userRepository.findById(emailId)
-            .orElseThrow(() -> new RuntimeException("User not found with email: " + emailId));
+            .orElseThrow(() -> new UsersNotFoundException("User not found with email: " + emailId));
     }
 
     @Override
     public Users updateUser(String emailId, Users updatedUser) {
         Users existingUser = userRepository.findById(emailId)
-            .orElseThrow(() -> new RuntimeException("User not found with email: " + emailId));
+            .orElseThrow(() -> new UsersNotFoundException("User not found with email: " + emailId));
 
-        // Update fields
         existingUser.setName(updatedUser.getName());
         existingUser.setPassword(updatedUser.getPassword());
         existingUser.setDateOfBirth(updatedUser.getDateOfBirth());
@@ -44,4 +45,31 @@ public class UsersServiceImpl implements UsersService {
         return userRepository.save(existingUser);
     }
 
+    @Override
+    public Users replaceUser(String emailId, Users updatedUser) {
+        Users existingUser = userRepository.findById(emailId)
+            .orElseThrow(() -> new UsersNotFoundException("User not found with email: " + emailId));
+
+        updatedUser.setEmailId(emailId); // preserve ID
+        return userRepository.save(updatedUser);
+    }
+
+    @Override
+    public Users loginUser(String emailId, String password) {
+        Users user = userRepository.findById(emailId)
+            .orElseThrow(() -> new UsersNotFoundException("User not found with email: " + emailId));
+
+        if (!user.getPassword().equals(password)) {
+            throw new UsersNotFoundException("Invalid password for email: " + emailId);
+        }
+
+        return user;
+    }
+
+    @Override
+    public boolean isUserValid(String emailId) {
+        Users user = userRepository.findById(emailId)
+            .orElseThrow(() -> new UsersNotFoundException("User not found with email: " + emailId));
+        return user.isStatus();
+    }
 }
