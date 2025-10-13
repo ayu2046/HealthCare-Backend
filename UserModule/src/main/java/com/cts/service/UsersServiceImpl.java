@@ -1,35 +1,53 @@
 package com.cts.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import java.time.LocalDate;
+
 import org.springframework.stereotype.Service;
+
+import com.cts.dto.UserDto;
+import com.cts.dto.UserInputDto;
+import com.cts.dto.UserLoginDto;
 import com.cts.entity.Users;
 import com.cts.repository.UsersRepository;
+import com.cts.util.MapperUtility;
 import com.cts.exception.UsersNotFoundException;
 import com.cts.exception.EmailAlreadyExistsException;
 
 @Service
 public class UsersServiceImpl implements UsersService {
 
-    @Autowired
-    private UsersRepository userRepository;
+    private final UsersRepository userRepository;
+    private final MapperUtility mapperUtility;
+    
+    public UsersServiceImpl (UsersRepository userRepository, MapperUtility mapperUtility) {
+    	super();
+    	this.userRepository=userRepository;
+    	this.mapperUtility=mapperUtility;
+    }
 
     @Override
-    public Users registerUser(Users user) {
-        if (userRepository.existsByEmailId(user.getEmailId())) {
-            throw new EmailAlreadyExistsException("User already exists with email: " + user.getEmailId());
+    public UserDto registerUser(UserInputDto userInputDto) {
+        if (userRepository.existsByEmailId(userInputDto.getEmailId())) {
+            throw new EmailAlreadyExistsException("User already exists with email: " + userInputDto.getEmailId());
         }
+        Users user = mapperUtility.convertToEntity(userInputDto);
         user.setStatus(true); // default status on registration
-        return userRepository.save(user);
+        user.setRegisteredOn(LocalDate.now());
+        System.out.println(user);
+        user = userRepository.save(user);
+        return mapperUtility.convertToDto(user);
     }
 
     @Override
-    public Users getUserByEmail(String emailId) {
-        return userRepository.findById(emailId)
+    public UserDto getUserByEmail(String emailId) {
+    	Users user = userRepository.findById(emailId)
             .orElseThrow(() -> new UsersNotFoundException("User not found with email: " + emailId));
+
+        return mapperUtility.convertToDto(user);
     }
 
     @Override
-    public Users updateUser(String emailId, Users updatedUser) {
+    public UserDto updateUser(String emailId, Users updatedUser) {
         Users existingUser = userRepository.findById(emailId)
             .orElseThrow(() -> new UsersNotFoundException("User not found with email: " + emailId));
 
@@ -42,28 +60,30 @@ public class UsersServiceImpl implements UsersService {
         existingUser.setAvatar(updatedUser.getAvatar());
         existingUser.setStatus(updatedUser.isStatus());
 
-        return userRepository.save(existingUser);
+        existingUser = userRepository.save(existingUser);
+        return mapperUtility.convertToDto(existingUser);
     }
 
     @Override
-    public Users replaceUser(String emailId, Users updatedUser) {
+    public UserDto replaceUser(String emailId, Users updatedUser) {
         Users existingUser = userRepository.findById(emailId)
             .orElseThrow(() -> new UsersNotFoundException("User not found with email: " + emailId));
 
         updatedUser.setEmailId(emailId); // preserve ID
-        return userRepository.save(updatedUser);
+        updatedUser = userRepository.save(updatedUser);
+        return mapperUtility.convertToDto(updatedUser);
     }
 
     @Override
-    public Users loginUser(String emailId, String password) {
-        Users user = userRepository.findById(emailId)
-            .orElseThrow(() -> new UsersNotFoundException("User not found with email: " + emailId));
+    public UserDto loginUser(UserLoginDto userLoginDto) {
+        Users user = userRepository.findById(userLoginDto.getEmailId())
+            .orElseThrow(() -> new UsersNotFoundException("User not found with email: " + userLoginDto.getEmailId()));
 
-        if (!user.getPassword().equals(password)) {
-            throw new UsersNotFoundException("Invalid password for email: " + emailId);
-        }
+//        if (!userLoginDto.getPassword().equals(password)) {
+//            throw new UsersNotFoundException("Invalid password for email: " + emailId);
+//        }
 
-        return user;
+        return mapperUtility.convertToDto(user);
     }
 
     @Override
