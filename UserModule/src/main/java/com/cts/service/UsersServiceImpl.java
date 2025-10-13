@@ -2,6 +2,7 @@ package com.cts.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import com.cts.entity.Users;
 import com.cts.repository.UsersRepository;
 import com.cts.exception.UsersNotFoundException;
@@ -13,11 +14,15 @@ public class UsersServiceImpl implements UsersService {
     @Autowired
     private UsersRepository userRepository;
 
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
     @Override
     public Users registerUser(Users user) {
         if (userRepository.existsByEmailId(user.getEmailId())) {
             throw new EmailAlreadyExistsException("User already exists with email: " + user.getEmailId());
         }
+        user.setPassword(passwordEncoder.encode(user.getPassword())); // Encrypt password
         user.setStatus(true); // default status on registration
         return userRepository.save(user);
     }
@@ -34,7 +39,7 @@ public class UsersServiceImpl implements UsersService {
             .orElseThrow(() -> new UsersNotFoundException("User not found with email: " + emailId));
 
         existingUser.setName(updatedUser.getName());
-        existingUser.setPassword(updatedUser.getPassword());
+        existingUser.setPassword(passwordEncoder.encode(updatedUser.getPassword()));
         existingUser.setDateOfBirth(updatedUser.getDateOfBirth());
         existingUser.setGender(updatedUser.getGender());
         existingUser.setPhoneNumber(updatedUser.getPhoneNumber());
@@ -51,6 +56,7 @@ public class UsersServiceImpl implements UsersService {
             .orElseThrow(() -> new UsersNotFoundException("User not found with email: " + emailId));
 
         updatedUser.setEmailId(emailId); // preserve ID
+        updatedUser.setPassword(passwordEncoder.encode(updatedUser.getPassword())); // Encrypt password
         return userRepository.save(updatedUser);
     }
 
@@ -59,7 +65,7 @@ public class UsersServiceImpl implements UsersService {
         Users user = userRepository.findById(emailId)
             .orElseThrow(() -> new UsersNotFoundException("User not found with email: " + emailId));
 
-        if (!user.getPassword().equals(password)) {
+        if (!passwordEncoder.matches(password, user.getPassword())) {
             throw new UsersNotFoundException("Invalid password for email: " + emailId);
         }
 

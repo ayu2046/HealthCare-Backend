@@ -73,6 +73,12 @@ public boolean isStatus() {
 public void setStatus(boolean status) {
 	this.status = status;
 }
+@Override
+public String toString() {
+	return "Users [emailId=" + emailId + ", password=" + password + ", name=" + name + ", dateOfBirth=" + dateOfBirth
+			+ ", gender=" + gender + ", phoneNumber=" + phoneNumber + ", address=" + address + ", avatar=" + avatar
+			+ ", status=" + status + "]";
+}
  
 }
  
