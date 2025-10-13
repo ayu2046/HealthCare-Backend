@@ -25,3 +25,21 @@
 2025-10-13 16:25:14 INFO  [restartedMain] c.c.UsersModuleApplication:59 - Started UsersModuleApplication in 0.585 seconds (process running for 1769.1)
 2025-10-13 16:27:41 INFO  [restartedMain] c.c.UsersModuleApplication:53 - Starting UsersModuleApplication using Java 21.0.8 with PID 20692 (C:\Backend_2440985\Healthcare-Backend\UserModule\target\classes started by 2440985 in C:\Backend_2440985\Healthcare-Backend\UserModule)
 2025-10-13 16:27:41 INFO  [restartedMain] c.c.UsersModuleApplication:652 - No active profile set, falling back to 1 default profile: "default"
+2025-10-13 16:27:42 INFO  [restartedMain] c.c.UsersModuleApplication:59 - Started UsersModuleApplication in 0.966 seconds (process running for 1916.691)
+2025-10-13 17:43:29 INFO  [restartedMain] c.c.UsersModuleApplication:53 - Starting UsersModuleApplication using Java 21.0.8 with PID 23492 (C:\Backend_2440985\Healthcare-Backend\UserModule\target\classes started by 2440985 in C:\Backend_2440985\Healthcare-Backend\UserModule)
+2025-10-13 17:43:29 INFO  [restartedMain] c.c.UsersModuleApplication:652 - No active profile set, falling back to 1 default profile: "default"
+2025-10-13 17:43:38 INFO  [restartedMain] c.c.UsersModuleApplication:59 - Started UsersModuleApplication in 9.853 seconds (process running for 10.922)
+2025-10-13 17:46:29 INFO  [restartedMain] c.c.UsersModuleApplication:53 - Starting UsersModuleApplication using Java 21.0.8 with PID 23492 (C:\Backend_2440985\Healthcare-Backend\UserModule\target\classes started by 2440985 in C:\Backend_2440985\Healthcare-Backend\UserModule)
+2025-10-13 17:46:29 INFO  [restartedMain] c.c.UsersModuleApplication:652 - No active profile set, falling back to 1 default profile: "default"
+2025-10-13 17:46:30 INFO  [restartedMain] c.c.UsersModuleApplication:59 - Started UsersModuleApplication in 1.127 seconds (process running for 182.79)
+2025-10-13 17:48:26 INFO  [restartedMain] c.c.UsersModuleApplication:53 - Starting UsersModuleApplication using Java 21.0.8 with PID 22220 (C:\Backend_2440985\Healthcare-Backend\UserModule\target\classes started by 2440985 in C:\Backend_2440985\Healthcare-Backend\UserModule)
+2025-10-13 17:48:26 INFO  [restartedMain] c.c.UsersModuleApplication:652 - No active profile set, falling back to 1 default profile: "default"
+2025-10-13 17:48:36 INFO  [restartedMain] c.c.UsersModuleApplication:59 - Started UsersModuleApplication in 10.669 seconds (process running for 12.535)
+2025-10-13 17:50:04 INFO  [restartedMain] c.c.UsersModuleApplication:53 - Starting UsersModuleApplication using Java 21.0.8 with PID 22220 (C:\Backend_2440985\Healthcare-Backend\UserModule\target\classes started by 2440985 in C:\Backend_2440985\Healthcare-Backend\UserModule)
+2025-10-13 17:50:04 INFO  [restartedMain] c.c.UsersModuleApplication:652 - No active profile set, falling back to 1 default profile: "default"
+2025-10-13 17:50:05 INFO  [restartedMain] c.c.UsersModuleApplication:59 - Started UsersModuleApplication in 1.312 seconds (process running for 101.984)
+2025-10-13 17:55:41 INFO  [restartedMain] c.c.UsersModuleApplication:53 - Starting UsersModuleApplication using Java 21.0.8 with PID 22220 (C:\Backend_2440985\Healthcare-Backend\UserModule\target\classes started by 2440985 in C:\Backend_2440985\Healthcare-Backend\UserModule)
+2025-10-13 17:55:41 INFO  [restartedMain] c.c.UsersModuleApplication:652 - No active profile set, falling back to 1 default profile: "default"
+2025-10-13 17:55:42 INFO  [restartedMain] c.c.UsersModuleApplication:59 - Started UsersModuleApplication in 1.329 seconds (process running for 439.448)
+2025-10-13 17:56:34 INFO  [restartedMain] c.c.UsersModuleApplication:53 - Starting UsersModuleApplication using Java 21.0.8 with PID 22220 (C:\Backend_2440985\Healthcare-Backend\UserModule\target\classes started by 2440985 in C:\Backend_2440985\Healthcare-Backend\UserModule)
+2025-10-13 17:56:34 INFO  [restartedMain] c.c.UsersModuleApplication:652 - No active profile set, falling back to 1 default profile: "default"

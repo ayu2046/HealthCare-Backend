@@ -12,17 +12,20 @@ import com.cts.repository.UsersRepository;
 import com.cts.util.MapperUtility;
 import com.cts.exception.UsersNotFoundException;
 import com.cts.exception.EmailAlreadyExistsException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Service
 public class UsersServiceImpl implements UsersService {
 
     private final UsersRepository userRepository;
     private final MapperUtility mapperUtility;
+    private PasswordEncoder passwordEncoder;
     
-    public UsersServiceImpl (UsersRepository userRepository, MapperUtility mapperUtility) {
+    public UsersServiceImpl (UsersRepository userRepository, MapperUtility mapperUtility, PasswordEncoder passwordEncoder) {
     	super();
     	this.userRepository=userRepository;
     	this.mapperUtility=mapperUtility;
+        this.passwordEncoder=passwordEncoder;
     }
 
     @Override
@@ -31,9 +34,9 @@ public class UsersServiceImpl implements UsersService {
             throw new EmailAlreadyExistsException("User already exists with email: " + userInputDto.getEmailId());
         }
         Users user = mapperUtility.convertToEntity(userInputDto);
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
         user.setStatus(true); // default status on registration
         user.setRegisteredOn(LocalDate.now());
-        System.out.println(user);
         user = userRepository.save(user);
         return mapperUtility.convertToDto(user);
     }
@@ -79,9 +82,9 @@ public class UsersServiceImpl implements UsersService {
         Users user = userRepository.findById(userLoginDto.getEmailId())
             .orElseThrow(() -> new UsersNotFoundException("User not found with email: " + userLoginDto.getEmailId()));
 
-//        if (!userLoginDto.getPassword().equals(password)) {
-//            throw new UsersNotFoundException("Invalid password for email: " + emailId);
-//        }
+        if( !passwordEncoder.matches(userLoginDto.getPassword(),user.getPassword())) {
+            throw new User	sNotFoundException("Invalid password for email: " + userLoginDto.getEmailId());
+        }
 
         return mapperUtility.convertToDto(user);
     }
