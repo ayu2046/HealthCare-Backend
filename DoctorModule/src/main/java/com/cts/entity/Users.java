@@ -1,21 +1,15 @@
 package com.cts.entity;
  
 import jakarta.persistence.Column;
-import jakarta.persistence.DiscriminatorColumn;
-import jakarta.persistence.DiscriminatorType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import jakarta.persistence.Inheritance;
-import jakarta.persistence.InheritanceType;
 import jakarta.persistence.Table;
  
 @Entity
-//@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-//@DiscriminatorColumn(name="user_type",discriminatorType = DiscriminatorType.STRING)
 @Table(name="users")
 public class Users {
 	@Id
-	@Column(name="email_id",nullable = false)
+	@Column(name="email_id",unique = true, nullable = false)
 private String emailId;
 private String password;
 private String name;
@@ -25,6 +19,9 @@ private String phoneNumber;
 private String address;
 private String avatar;
 private boolean status;
+// New field for user role
+private String role; 
+ 
 public String getEmailId() {
 	return emailId;
 }
@@ -79,7 +76,12 @@ public boolean isStatus() {
 public void setStatus(boolean status) {
 	this.status = status;
 }
- 
+// Getter and Setter for role
+public String getRole() {
+    return role;
+}
+public void setRole(String role) {
+    this.role = role;
 }
  
- 
+}
