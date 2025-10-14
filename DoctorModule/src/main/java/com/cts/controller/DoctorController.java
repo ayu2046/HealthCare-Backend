@@ -3,7 +3,6 @@ package com.cts.controller;
 
 import com.cts.entity.Doctor;
 import com.cts.service.DoctorService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -12,10 +11,14 @@ import java.util.List;
 @RequestMapping("/api/doctors")
 public class DoctorController {
 
-    @Autowired
     private DoctorService doctorService;
 
-    @PostMapping("/{emailId}")
+    public DoctorController(DoctorService doctorService) {
+		super();
+		this.doctorService = doctorService;
+	}
+
+	@PostMapping("/{emailId}")
     public Doctor createDoctor(@RequestBody Doctor doctor, @PathVariable String emailId) {
         return doctorService.saveDoctor(doctor,emailId);
     }
@@ -24,7 +27,7 @@ public class DoctorController {
     public List<Doctor> getAllDoctors() {
         return doctorService.getAllDoctors();
     }
-
+    
     @PutMapping("/{id}")
     public Doctor updateDoctor(@PathVariable int id, @RequestBody Doctor doctor) {
         return doctorService.updateDoctor(id, doctor);
