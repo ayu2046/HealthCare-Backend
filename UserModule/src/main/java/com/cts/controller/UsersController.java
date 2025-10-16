@@ -1,6 +1,5 @@
 package com.cts.controller;
 
-<<<<<<< Updated upstream
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,8 +14,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.cts.dto.UserDto;
 import com.cts.dto.UserInputDto;
 import com.cts.dto.UserLoginDto;
-=======
->>>>>>> Stashed changes
 import com.cts.entity.Users;
 import com.cts.service.UsersService;
 import com.cts.config.JwtUtil;
@@ -42,9 +39,8 @@ public class UsersController {
 
     // ✅ Register a new user
     @PostMapping("/register")
-    public ResponseEntity<UserDto> registerUser(@RequestBody UserInputDto userInputDto) {
-    	UserDto user = userService.registerUser(userInputDto);
-        return new ResponseEntity<UserDto>(user, HttpStatus.OK);
+    public Users registerUser(@RequestBody Users user) {
+        return userService.registerUser(user);
     }
 
     // ✅ Login and return JWT token
@@ -57,35 +53,23 @@ public class UsersController {
 
     // ✅ Get user by email
     @GetMapping("/{emailId}")
-    public ResponseEntity<UserDto> getUserByEmail(@PathVariable String emailId) {
-    	UserDto user = userService.getUserByEmail(emailId);
-    	return new ResponseEntity<UserDto>(user, HttpStatus.OK);
+    public Users getUserByEmail(@PathVariable String emailId) {
+        return userService.getUserByEmail(emailId);
     }
 
     // ✅ Update user partially
     @PatchMapping("/{emailId}")
-    public ResponseEntity<UserDto> updateUser(@PathVariable String emailId, @RequestBody Users updatedUser) {
-    	UserDto user= userService.updateUser(emailId, updatedUser);
-        return new ResponseEntity<>(user, HttpStatus.OK);
+    public Users updateUser(@PathVariable String emailId, @RequestBody Users updatedUser) {
+        return userService.updateUser(emailId, updatedUser);
     }
 
     // ✅ Replace user completely
     @PutMapping("/{emailId}")
-    public ResponseEntity<UserDto> replaceUser(@PathVariable String emailId, @RequestBody Users updatedUser) {
-    	UserDto user = userService.replaceUser(emailId, updatedUser);
-        return new ResponseEntity<>(user, HttpStatus.OK);
+    public Users replaceUser(@PathVariable String emailId, @RequestBody Users updatedUser) {
+        return userService.replaceUser(emailId, updatedUser);
     }
 
-<<<<<<< Updated upstream
-    @PostMapping("/login")
-    public ResponseEntity<UserDto> loginUser(@RequestBody UserLoginDto userLoginDto) {
-    	UserDto user = userService.loginUser(userLoginDto);
-        return new ResponseEntity<>(user, HttpStatus.OK);
-    }
-
-=======
     // ✅ Validate user status
->>>>>>> Stashed changes
     @GetMapping("/validate/{emailId}")
     public boolean isUserValid(@PathVariable String emailId) {
         return userService.isUserValid(emailId);
