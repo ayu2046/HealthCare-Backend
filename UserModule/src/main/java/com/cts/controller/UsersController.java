@@ -1,22 +1,8 @@
 package com.cts.controller;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-import com.cts.dto.UserDto;
-import com.cts.dto.UserInputDto;
-import com.cts.dto.UserLoginDto;
+import com.cts.config.JwtUtil;
 import com.cts.entity.Users;
 import com.cts.service.UsersService;
-import com.cts.config.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -28,10 +14,9 @@ import java.util.Map;
 public class UsersController {
 
     private final UsersService userService;
-    
-    public UsersController (UsersService userService) {
-    	super();
-    	this.userService=userService;
+
+    public UsersController(UsersService userService) {
+        this.userService = userService;
     }
 
     @Autowired
