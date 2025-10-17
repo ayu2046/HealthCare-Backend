@@ -13,26 +13,25 @@ import com.cts.entity.Users;
 
 @Component
 public class MapperUtility {
-	private final ModelMapper mapper;
+    private final ModelMapper mapper;
 
-	public MapperUtility(ModelMapper mapper) {
-		super();
-		this.mapper = mapper;
-	}
-	
-	public Users convertToEntity(UserInputDto userInputDto) {
-		Users user = mapper.map(userInputDto, Users.class);
-		user.setRegisteredOn(LocalDate.now());
-		return user;
-	}
-	
-	public UserDto convertToDto(Users user) {
-		return mapper.map(user, UserDto.class);
-	}
-	
-	public List<UserDto> convertToDto(List<Users> users){
-		return users.stream()
-					.map(user->mapper.map(users, UserDto.class))
-					.collect(Collectors.toList());
-	}
+    public MapperUtility(ModelMapper mapper) {
+        this.mapper = mapper;
+    }
+
+    public Users convertToEntity(UserInputDto userInputDto) {
+        Users user = mapper.map(userInputDto, Users.class);
+        user.setRegisteredOn(LocalDate.now());
+        return user;
+    }
+
+    public UserDto convertToDto(Users user) {
+        return mapper.map(user, UserDto.class);
+    }
+
+    public List<UserDto> convertToDto(List<Users> users) {
+        return users.stream()
+                .map(user -> mapper.map(user, UserDto.class))
+                .collect(Collectors.toList());
+    }
 }
