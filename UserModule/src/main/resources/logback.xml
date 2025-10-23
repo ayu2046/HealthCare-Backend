@@ -13,7 +13,7 @@
     <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
         <fileNamePattern>logs/app-%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>   
         <maxFileSize>10MB</maxFileSize>
-        <maxHistory>10</maxHistory>
+        <maxHistory>10</maxHistory>a
         <totalSizeCap>1GB</totalSizeCap>
     </rollingPolicy>
     
@@ -27,9 +27,12 @@
         <appender-ref ref="FileLogger"/>
     </logger>
  
-    <root level="ERROR">
-        <appender-ref ref="Console"/>
-    </root>
+  <root level="INFO">
+    <appender-ref ref="Console"/>
+    <appender-ref ref="FileLogger"/>
+</root>
+
+
     
 </configuration>
  

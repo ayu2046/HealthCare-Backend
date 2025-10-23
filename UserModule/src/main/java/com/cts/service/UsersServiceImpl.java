@@ -32,6 +32,7 @@ public class UsersServiceImpl implements UsersService {
         }
 
         Users user = mapperUtility.convertToEntity(userInputDto);
+        // Always encode password on registration
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         user.setStatus(true); // default status
         user = userRepository.save(user);
@@ -44,6 +45,7 @@ public class UsersServiceImpl implements UsersService {
         Users user = userRepository.findById(loginDto.getEmailId())
                 .orElseThrow(() -> new UsersNotFoundException("User not found with email: " + loginDto.getEmailId()));
 
+        // Match raw password with encoded password
         if (!passwordEncoder.matches(loginDto.getPassword(), user.getPassword())) {
             throw new UsersNotFoundException("Invalid password for email: " + loginDto.getEmailId());
         }
@@ -71,8 +73,12 @@ public class UsersServiceImpl implements UsersService {
                 .orElseThrow(() -> new UsersNotFoundException("User not found with email: " + emailId));
 
         Users updatedUser = mapperUtility.convertToEntity(updatedDto);
+
         existingUser.setName(updatedUser.getName());
-        existingUser.setPassword(passwordEncoder.encode(updatedUser.getPassword()));
+        // Only encode and update password if provided
+        if (updatedDto.getPassword() != null && !updatedDto.getPassword().isBlank()) {
+            existingUser.setPassword(passwordEncoder.encode(updatedDto.getPassword()));
+        }
         existingUser.setDateOfBirth(updatedUser.getDateOfBirth());
         existingUser.setGender(updatedUser.getGender());
         existingUser.setPhoneNumber(updatedUser.getPhoneNumber());
@@ -92,6 +98,7 @@ public class UsersServiceImpl implements UsersService {
 
         Users updatedUser = mapperUtility.convertToEntity(updatedDto);
         updatedUser.setEmailId(emailId);
+        // Always encode password on replace
         updatedUser.setPassword(passwordEncoder.encode(updatedUser.getPassword()));
         updatedUser = userRepository.save(updatedUser);
 
