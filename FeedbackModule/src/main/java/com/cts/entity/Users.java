@@ -14,8 +14,8 @@ import jakarta.persistence.Table;
 //@DiscriminatorColumn(name="user_type",discriminatorType = DiscriminatorType.STRING)
 @Table(name="users")
 public class Users {
-	@Id
-	@Column(name="email_id",nullable = false)
+@Id
+@Column(name="email_id",nullable = false)
 private String emailId;
 private String password;
 private String name;

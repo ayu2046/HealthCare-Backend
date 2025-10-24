@@ -1,5 +1,7 @@
 package com.cts.entity;
 
+import java.time.LocalDate;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -14,11 +16,20 @@ public class Feedback {
 	private String notes;
 	private int rating;
 	@ManyToOne
-	@JoinColumn(name="pemail_id")
+	@JoinColumn(name="pid")
 	private Patient patient;
 	@ManyToOne
-	@JoinColumn(name="demail_id")
+	@JoinColumn(name="did")
 	private Doctor doctor;
+	private LocalDate createdAt = LocalDate.now();
+
+	
+	public LocalDate getCreatedAt() {
+		return createdAt;
+	}
+	public void setCreatedAt(LocalDate createdAt) {
+		this.createdAt = createdAt;
+	}
 	public int getId() {
 		return id;
 	}
@@ -49,6 +60,7 @@ public class Feedback {
 	public void setDoctor(Doctor doctor) {
 		this.doctor = doctor;
 	}
+	
 	
 	
 }

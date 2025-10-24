@@ -15,6 +15,12 @@ public class Patient  {
 	private int id;
 	private String medicalHistory;
 	private String allergies;
+	public int getId() {
+		return id;
+	}
+	public void setId(int id) {
+		this.id = id;
+	}
 	private String bloodType;
 	private String emergencyContact;
 	@OneToOne
