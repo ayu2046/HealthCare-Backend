@@ -20,4 +20,6 @@ public interface DoctorRepository extends JpaRepository<Doctor, Integer> {
     
     @Query("SELECT d FROM Doctor d WHERE d.user.emailId = ?1")
     Optional<Doctor> findByUserEmailId(String emailId);
+
+	Optional<Doctor> findById(long doctorId);
 }

@@ -1,15 +1,16 @@
 package com.cts.service;
 
+import com.cts.dto.DoctorRequestDTO;
+import com.cts.dto.DoctorResponseDTO;
 
-import com.cts.entity.Doctor;
 import java.util.List;
 
 public interface DoctorService {
-    Doctor saveDoctor(Doctor doctor, String emailId);
-    Doctor updateDoctor(String emailId, Doctor updatedDoctor); 
-    List<Doctor> getAllDoctors();
-    Doctor getDoctorByEmailId(String emailId); 
-    List<Doctor> getDoctorsBySpecialization(String specialization);
-    List<Doctor> getDoctorsByAvailableDay(String day);
-    Doctor getDoctorByLicenseNo(String licenseNo);
+    DoctorResponseDTO saveDoctor(DoctorRequestDTO doctorDTO, String emailId);
+    DoctorResponseDTO updateDoctor(String emailId, DoctorRequestDTO updatedDoctorDTO);
+    List<DoctorResponseDTO> getAllDoctors();
+    DoctorResponseDTO getDoctorByEmailId(String emailId);
+    List<DoctorResponseDTO> getDoctorsBySpecialization(String specialization);
+    List<DoctorResponseDTO> getDoctorsByAvailableDay(String day);
+    DoctorResponseDTO getDoctorByLicenseNo(String licenseNo);
 }

@@ -5,5 +5,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface DoctorUnavailabilityRepository extends JpaRepository<DoctorUnavailability, Long> {
-    List<DoctorUnavailability> findByDoctor_User_EmailId(String emailId);
+
+    List<DoctorUnavailability> findByDoctor_Id(Long doctorId); 
 }
