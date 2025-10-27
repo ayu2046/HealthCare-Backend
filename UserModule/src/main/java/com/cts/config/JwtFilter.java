@@ -33,7 +33,7 @@ public class JwtFilter extends OncePerRequestFilter {
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             } else {
                 response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                return;
+            	return;
             }
         }
         filterChain.doFilter(request, response);

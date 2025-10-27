@@ -1,6 +1,7 @@
 package com.cts.controller;
 
 import com.cts.config.JwtUtil;
+import com.cts.dto.TokenValidationResponse;
 import com.cts.dto.UserDto;
 import com.cts.dto.UserInputDto;
 import com.cts.dto.UserLoginDto;
@@ -42,6 +43,28 @@ public class UsersController {
         return userService.getUserByEmail(emailId);
     }
 
+    //Token validation
+    @GetMapping("/validate-token")
+    public ResponseEntity<TokenValidationResponse> validateToken(@RequestHeader("Authorization") String authHeader) {
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            return ResponseEntity.ok(new TokenValidationResponse(false, null, null));
+        }
+
+        String token = authHeader.substring(7);
+        if (!jwtUtil.validateToken(token)) {
+            return ResponseEntity.ok(new TokenValidationResponse(false, null, null));
+        }
+
+        String email = jwtUtil.extractEmail(token);
+        UserDto userDto = userService.getUserByEmail(email);
+        if (userDto == null) {
+            return ResponseEntity.ok(new TokenValidationResponse(false, null, null));
+        }
+
+        return ResponseEntity.ok(new TokenValidationResponse(true, userDto.getEmailId(), userDto.getUserRole()));
+    }
+
+    
     // ✅ Update user partially
     @PatchMapping("/{emailId}")
     public UserDto updateUser(@PathVariable String emailId, @RequestBody UserInputDto updatedUser) {
