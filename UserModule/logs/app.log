@@ -247,3 +247,21 @@ Caused by: org.hibernate.HibernateException: Unable to determine Dialect without
 2025-10-28 22:24:37 WARN  [HikariPool-1:housekeeper] c.z.h.p.HikariPool:825 - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=7m45s585ms780µs300ns).
 2025-10-28 22:28:33 INFO  [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.a.ConfigClusterResolver:43 - Resolving eureka endpoints via configuration
 2025-10-28 22:33:33 INFO  [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.a.ConfigClusterResolver:43 - Resolving eureka endpoints via configuration
+2025-10-28 22:34:22 INFO  [File Watcher] o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener:211 - Restarting due to 4 class path changes (0 additions, 0 deletions, 4 modifications)
+2025-10-28 22:34:22 INFO  [Thread-1] o.s.c.n.e.s.EurekaServiceRegistry:91 - Unregistering application USERMODULE with eureka with status DOWN
+2025-10-28 22:34:22 INFO  [Thread-1] c.n.d.DiscoveryClient:1297 - Saw local status change event StatusChangeEvent [timestamp=1761671062126, current=DOWN, previous=UP]
+2025-10-28 22:34:22 INFO  [DiscoveryClient-InstanceInfoReplicator-%d] c.n.d.DiscoveryClient:825 - DiscoveryClient_USERMODULE/=UserModule:9091: registering service...
+2025-10-28 22:34:22 INFO  [Thread-1] o.s.b.w.e.t.GracefulShutdown:54 - Commencing graceful shutdown. Waiting for active requests to complete
+2025-10-28 22:34:22 INFO  [DiscoveryClient-InstanceInfoReplicator-%d] c.n.d.DiscoveryClient:834 - DiscoveryClient_USERMODULE/=UserModule:9091 - registration status: 204
+2025-10-28 22:34:22 INFO  [tomcat-shutdown] o.a.c.h.Http11NioProtocol:168 - Pausing ProtocolHandler ["http-nio-9091"]
+2025-10-28 22:34:22 INFO  [tomcat-shutdown] o.s.b.w.e.t.GracefulShutdown:76 - Graceful shutdown complete
+2025-10-28 22:34:22 INFO  [Thread-1] o.a.c.h.Http11NioProtocol:168 - Stopping ProtocolHandler ["http-nio-9091"]
+2025-10-28 22:34:22 INFO  [Thread-1] o.s.o.j.LocalContainerEntityManagerFactoryBean:660 - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-10-28 22:34:22 INFO  [Thread-1] c.z.h.HikariDataSource:349 - HikariPool-1 - Shutdown initiated...
+2025-10-28 22:34:22 INFO  [Thread-1] c.z.h.HikariDataSource:351 - HikariPool-1 - Shutdown completed.
+2025-10-28 22:34:22 INFO  [Thread-1] c.n.d.DiscoveryClient:887 - Shutting down DiscoveryClient ...
+2025-10-28 22:34:25 INFO  [Thread-1] c.n.d.DiscoveryClient:918 - Unregistering ...
+2025-10-28 22:34:25 INFO  [Thread-1] c.n.d.DiscoveryClient:920 - DiscoveryClient_USERMODULE/=UserModule:9091 - deregister  status: 200
+2025-10-28 22:34:25 INFO  [Thread-1] c.n.d.DiscoveryClient:907 - Completed shut down of DiscoveryClient
+2025-10-28 22:34:25 INFO  [restartedMain] c.c.UsersModuleApplication:53 - Starting UsersModuleApplication using Java 21.0.8 with PID 22904 (C:\Backend_2440985\Healthcare-Backend\UserModule\target\classes started by 2440985 in C:\Backend_2440985\Healthcare-Backend\UserModule)
+2025-10-28 22:34:25 INFO  [restartedMain] c.c.UsersModuleApplication:652 - No active profile set, falling back to 1 default profile: "default"
