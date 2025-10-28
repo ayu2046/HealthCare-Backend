@@ -1,5 +1,6 @@
 package com.cts.controller;
 
+import com.cts.client.UserClient;
 import com.cts.dto.DoctorRequestDTO;
 import com.cts.dto.DoctorResponseDTO;
 import com.cts.service.DoctorService;
@@ -20,12 +21,13 @@ public class DoctorController {
 
     public DoctorController(DoctorService doctorService) {
         this.doctorService = doctorService;
+     
     }
 
     @PostMapping("/user/{emailId}")
     @Operation(summary = "Create a new Doctor profile", description = "Creates a new doctor profile, validates if the user exists by email, and sets the user role to 'doctor'.")
-    public ResponseEntity<DoctorResponseDTO> createDoctor(@RequestBody DoctorRequestDTO doctorDTO, @PathVariable String emailId) {
-        DoctorResponseDTO savedDoctor = doctorService.saveDoctor(doctorDTO, emailId);
+    public ResponseEntity<DoctorResponseDTO> createDoctor(@RequestBody DoctorRequestDTO doctorDTO, @PathVariable String emailId, @RequestHeader("Authorization") String authHeader) {
+        DoctorResponseDTO savedDoctor = doctorService.saveDoctor(doctorDTO, emailId, authHeader);
         return ResponseEntity.ok(savedDoctor);
     }
 

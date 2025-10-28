@@ -1,7 +1,9 @@
 package com.cts.serviceimpl;
 
+import com.cts.client.UserClient;
 import com.cts.dto.DoctorRequestDTO;
 import com.cts.dto.DoctorResponseDTO;
+import com.cts.dto.TokenValidationResponse;
 import com.cts.dto.UserRole;
 import com.cts.entity.Doctor;
 import com.cts.entity.Users;
@@ -26,19 +28,36 @@ import java.util.stream.Collectors;
 @Service
 public class DoctorServiceImpl implements DoctorService {
 
-    @Autowired
-    private DoctorRepository doctorRepository;
+    private final DoctorRepository doctorRepository;
+    private final UsersRepository usersRepository;
+    private final UserClient userClient;
+    
+    public DoctorServiceImpl(DoctorRepository doctorRepository, UsersRepository usersRepository, UserClient userClient) {
+		this.doctorRepository = doctorRepository;
+		this.usersRepository = usersRepository;
+		this.userClient = userClient;
+	}
 
-    @Autowired
-    private UsersRepository usersRepository;
+	@Override
+	public String toString() {
+		return "DoctorServiceImpl [doctorRepository=" + doctorRepository + ", usersRepository=" + usersRepository
+				+ ", userClient=" + userClient + "]";
+	}
 
-    private static final Logger logger = LoggerFactory.getLogger(DoctorServiceImpl.class);
+	private static final Logger logger = LoggerFactory.getLogger(DoctorServiceImpl.class);
 
     @Override
     @Transactional
-    public DoctorResponseDTO saveDoctor(DoctorRequestDTO doctorDTO, String emailId) {
+    public DoctorResponseDTO saveDoctor(DoctorRequestDTO doctorDTO, String emailId, String authHeader) {
     	logger.info("Attempting to save doctor for email: {}", emailId);
-
+    	TokenValidationResponse validateResponse = userClient.validateToken(authHeader);
+    	
+    	if(!validateResponse.isValid() || !validateResponse.getUserRole().equals(UserRole.DOCTOR) )
+    		throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid token");
+    	
+    	if(!validateResponse.getUserRole().equals(UserRole.DOCTOR) )
+    		throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Access denied");
+    	
         Optional<Users> userOptional = usersRepository.findById(emailId);
         if (userOptional.isEmpty()) {
             logger.error("User not found with email: {}", emailId);
