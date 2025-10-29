@@ -3,6 +3,7 @@ package com.cts.entity;
 import jakarta.persistence.*;
 
 @Entity
+@DiscriminatorValue("PATIENT")
 public class Patient {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
