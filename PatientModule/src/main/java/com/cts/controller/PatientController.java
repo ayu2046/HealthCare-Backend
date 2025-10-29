@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import com.cts.dto.PatientDTO;
 import com.cts.entity.Patient;
 import com.cts.service.PatientService;
 
@@ -23,14 +24,15 @@ public class PatientController {
 
     @PostMapping
     @Operation(summary = "Entry of new patient", description = "Add new patient and return patient object")
-    public ResponseEntity<?> addPatient(@RequestBody Patient patient) {
+    public ResponseEntity<?> addPatient(@RequestBody PatientDTO dto) {
         try {
-            Patient savedPatient = pService.addPatient(patient);
+            Patient savedPatient = pService.addPatient(dto);
             return new ResponseEntity<>(savedPatient, HttpStatus.CREATED);
         } catch (IllegalArgumentException e) {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
         }
     }
+
 
     @GetMapping
     @Operation(summary = "Get all patients", description = "Returns list of patients")

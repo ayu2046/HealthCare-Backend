@@ -1,5 +1,4 @@
- 
-package com.cts.entity;
+ package com.cts.entity;
  
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

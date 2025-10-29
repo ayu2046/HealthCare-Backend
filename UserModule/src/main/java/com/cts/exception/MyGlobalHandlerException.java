@@ -1,5 +1,7 @@
 package com.cts.exception;
 
+import java.io.IOException;
+
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,4 +17,6 @@ public class MyGlobalHandlerException {
     public ResponseEntity<String> handleEmailAlreadyExists(EmailAlreadyExistsException ex) {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
     }
+  
+   
 }

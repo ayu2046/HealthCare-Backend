@@ -27,6 +27,7 @@ public class UsersSecurityConfig {
                 .requestMatchers(
                     "/api/v1/user/register",
                     "/api/v1/user/login",
+                    "/api/v1/user/validate-token", 
                     "/v3/api-docs/**",
                     "/swagger-ui/**",
                     "/swagger-ui.html"
@@ -37,7 +38,6 @@ public class UsersSecurityConfig {
 
         return http.build();
     }
-
 
     @Bean
     public PasswordEncoder passwordEncoder() {

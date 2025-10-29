@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.cts.dto.PatientDTO;
 import com.cts.entity.Patient;
 import com.cts.entity.Users;
 import com.cts.exception.PatientNotFoundException;
@@ -22,18 +23,24 @@ public class PatientServiceImpl implements PatientService {
     private UsersService usersService;
 
     @Override
-    public Patient addPatient(Patient patient) {
-        Users user = patient.getUser();
-        if (user == null || user.getEmailId() == null) {
-            throw new IllegalArgumentException("User information is missing.");
+    public Patient addPatient(PatientDTO dto) {
+        Users existingUser = usersService.getUserByEmail(dto.getEmailId());
+        if (existingUser == null) {
+            throw new IllegalArgumentException("User not found with email: " + dto.getEmailId());
         }
 
-        Users existingUser = usersService.getUserByEmail(user.getEmailId());
-        if (existingUser == null ) {
-            throw new IllegalArgumentException("User is not a valid patient. Email ID not found.");
+        if (!"PATIENT".equalsIgnoreCase(existingUser.getUserType())) {
+            throw new IllegalArgumentException("User is not a valid patient. Found user_type: " + existingUser.getUserType());
         }
 
+        Patient patient = new Patient();
         patient.setUser(existingUser);
+        patient.setBloodType(dto.getBloodType());
+        patient.setEmergencyContact(dto.getEmergencyContact());
+        patient.setMedicalHistory(dto.getMedicalHistory());
+        patient.setAllergies(dto.getAllergies());
+        patient.setHomeAddress(dto.getHomeAddress());
+
         return pRepo.save(patient);
     }
 
