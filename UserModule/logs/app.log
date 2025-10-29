@@ -551,3 +551,4 @@ Caused by: org.hibernate.HibernateException: Unable to determine Dialect without
 2025-10-29 17:01:08 INFO  [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.a.ConfigClusterResolver:43 - Resolving eureka endpoints via configuration
 2025-10-29 17:06:08 INFO  [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.a.ConfigClusterResolver:43 - Resolving eureka endpoints via configuration
 2025-10-29 17:11:08 INFO  [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.a.ConfigClusterResolver:43 - Resolving eureka endpoints via configuration
+2025-10-29 17:16:08 INFO  [AsyncResolver-bootstrap-executor-%d] c.n.d.s.r.a.ConfigClusterResolver:43 - Resolving eureka endpoints via configuration
