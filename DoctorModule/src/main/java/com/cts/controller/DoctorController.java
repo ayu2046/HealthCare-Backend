@@ -24,10 +24,10 @@ public class DoctorController {
      
     }
 
-    @PostMapping("/user/{emailId}")
+    @PostMapping
     @Operation(summary = "Create a new Doctor profile", description = "Creates a new doctor profile, validates if the user exists by email, and sets the user role to 'doctor'.")
-    public ResponseEntity<DoctorResponseDTO> createDoctor(@RequestBody DoctorRequestDTO doctorDTO, @PathVariable String emailId, @RequestHeader("Authorization") String authHeader) {
-        DoctorResponseDTO savedDoctor = doctorService.saveDoctor(doctorDTO, emailId, authHeader);
+    public ResponseEntity<DoctorResponseDTO> createDoctor(@RequestBody DoctorRequestDTO doctorDTO, @RequestHeader("Authorization") String authHeader) {
+        DoctorResponseDTO savedDoctor = doctorService.saveDoctor(doctorDTO, authHeader);
         return ResponseEntity.ok(savedDoctor);
     }
 
@@ -39,8 +39,8 @@ public class DoctorController {
 
     @PutMapping("/{doctorId}")
     @Operation(summary = "Update an existing Doctor profile", description = "Updates the professional details of a doctor profile identified by doctor ID.")
-    public ResponseEntity<DoctorResponseDTO> updateDoctor(@PathVariable String doctorId, @RequestBody DoctorRequestDTO doctorDTO) {
-        DoctorResponseDTO updatedDoctor = doctorService.updateDoctor(doctorId, doctorDTO);
+    public ResponseEntity<DoctorResponseDTO> updateDoctor(@PathVariable String doctorId, @RequestBody DoctorRequestDTO doctorDTO, @RequestHeader("Authorization") String authHeader) {
+        DoctorResponseDTO updatedDoctor = doctorService.updateDoctor(doctorId, doctorDTO, authHeader);
         return ResponseEntity.ok(updatedDoctor);
     }
 

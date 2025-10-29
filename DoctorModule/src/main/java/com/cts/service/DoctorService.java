@@ -6,8 +6,8 @@ import com.cts.dto.DoctorResponseDTO;
 import java.util.List;
 
 public interface DoctorService {
-    DoctorResponseDTO saveDoctor(DoctorRequestDTO doctorDTO, String emailId, String authHeader);
-    DoctorResponseDTO updateDoctor(String emailId, DoctorRequestDTO updatedDoctorDTO);
+    DoctorResponseDTO saveDoctor(DoctorRequestDTO doctorDTO, String authHeader);
+    DoctorResponseDTO updateDoctor(String doctorId, DoctorRequestDTO updatedDoctorDTO, String authHeader);
     List<DoctorResponseDTO> getAllDoctors();
     DoctorResponseDTO getDoctorByEmailId(String emailId);
     List<DoctorResponseDTO> getDoctorsBySpecialization(String specialization);
