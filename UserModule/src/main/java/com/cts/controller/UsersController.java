@@ -1,6 +1,6 @@
 package com.cts.controller;
 
-<<<<<<< HEAD
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -12,22 +12,19 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.cts.entity.Users;
-=======
+
 import com.cts.config.JwtUtil;
 import com.cts.dto.TokenValidationResponse;
 import com.cts.dto.UserDto;
 import com.cts.dto.UserInputDto;
 import com.cts.dto.UserLoginDto;
->>>>>>> 112c40227ef83b3e76e6618881abd59a506ff70e
+
 import com.cts.service.UsersService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-<<<<<<< HEAD
-
-=======
 import java.util.Map;
->>>>>>> 112c40227ef83b3e76e6618881abd59a506ff70e
+
 
 @RestController
 @RequestMapping("/api/v1/user")

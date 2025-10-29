@@ -6,9 +6,10 @@ import com.cts.dto.PatientDTO;
 import com.cts.entity.Patient;
 
 public interface PatientService {
-    Patient addPatient(PatientDTO dto);
+   
     List<Patient> getAllPatients();
     Patient getPatientById(long id);
     Patient updatePatient(Patient patient, long id);
+	PatientDTO addPatient(PatientDTO dto, String authHeader);
 }
 

@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.cts.dto.PatientDTO;
 import com.cts.entity.Patient;
+
 import com.cts.service.PatientService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -16,21 +17,24 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @Tag(name = "PATIENT MODULE", description = "Operations related to patient")
-@RequestMapping("/patients")
+@RequestMapping("/api/v1/patients")
 public class PatientController {
-
-    @Autowired
+//
+//    @Autowired
     private PatientService pService;
+    public PatientController(PatientService pService) {
+        this.pService = pService;
+     
+    }
 
     @PostMapping
     @Operation(summary = "Entry of new patient", description = "Add new patient and return patient object")
-    public ResponseEntity<?> addPatient(@RequestBody PatientDTO dto) {
-        try {
-            Patient savedPatient = pService.addPatient(dto);
-            return new ResponseEntity<>(savedPatient, HttpStatus.CREATED);
-        } catch (IllegalArgumentException e) {
-            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
-        }
+    public ResponseEntity<PatientDTO> addPatient(
+            @RequestBody PatientDTO patientDTO,
+            @RequestHeader("Authorization") String authHeader) {
+
+        PatientDTO savedPatient = pService.addPatient(patientDTO, authHeader);
+        return ResponseEntity.ok(savedPatient);
     }
 
 
@@ -61,3 +65,5 @@ public class PatientController {
         }
     }
 }
+
+

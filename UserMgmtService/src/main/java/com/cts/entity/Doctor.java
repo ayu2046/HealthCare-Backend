@@ -73,6 +73,13 @@ public String getEndTime() {
 public void setEndTime(String endTime) {
 	this.endTime = endTime;
 }
+public String getEmailId() {
+	return emailId;
+}
+public void setEmailId(String emailId) {
+	this.emailId = emailId;
+}
+
 
 }
  
