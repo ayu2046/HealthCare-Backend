@@ -57,6 +57,7 @@ public class FeedbackServiceImpl implements FeedbackService {
 		if(feedbackDTO.getNotes().contains("bad") || feedbackDTO.getNotes().contains("dog")){
 			throw new DoctorNotFoundException("Feedback contains wrong words");
 		}
+		
 		feedback.setDoctor(doctor);
 		feedback.setPatient(patient);
 		feedback.setNotes(feedbackDTO.getNotes());

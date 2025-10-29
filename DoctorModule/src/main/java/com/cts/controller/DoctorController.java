@@ -1,52 +1,69 @@
 package com.cts.controller;
 
-
-import com.cts.entity.Doctor;
+import com.cts.dto.DoctorRequestDTO;
+import com.cts.dto.DoctorResponseDTO;
 import com.cts.service.DoctorService;
-import org.springframework.beans.factory.annotation.Autowired;
+
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/doctors")
+@RequestMapping("/api/v1/doctors")
+@Tag(name = "Doctor Management", description = "Operations related to doctor profiles and availability")
 public class DoctorController {
 
-    @Autowired
-    private DoctorService doctorService;
+    private final DoctorService doctorService;
 
-    @PostMapping("/{emailId}")
-    public Doctor createDoctor(@RequestBody Doctor doctor, @PathVariable String emailId) {
-        return doctorService.saveDoctor(doctor,emailId);
+    public DoctorController(DoctorService doctorService) {
+        this.doctorService = doctorService;
+    }
+
+    @PostMapping("/user/{emailId}")
+    @Operation(summary = "Create a new Doctor profile", description = "Creates a new doctor profile, validates if the user exists by email, and sets the user role to 'doctor'.")
+    public ResponseEntity<DoctorResponseDTO> createDoctor(@RequestBody DoctorRequestDTO doctorDTO, @PathVariable String emailId) {
+        DoctorResponseDTO savedDoctor = doctorService.saveDoctor(doctorDTO, emailId);
+        return ResponseEntity.ok(savedDoctor);
     }
 
     @GetMapping
-    public List<Doctor> getAllDoctors() {
-        return doctorService.getAllDoctors();
+    @Operation(summary = "Get all Doctor profiles", description = "Retrieves a list of all existing doctor profiles.")
+    public ResponseEntity<List<DoctorResponseDTO>> getAllDoctors() {
+        return ResponseEntity.ok(doctorService.getAllDoctors());
     }
 
-    @PutMapping("/{id}")
-    public Doctor updateDoctor(@PathVariable int id, @RequestBody Doctor doctor) {
-        return doctorService.updateDoctor(id, doctor);
+    @PutMapping("/{doctorId}")
+    @Operation(summary = "Update an existing Doctor profile", description = "Updates the professional details of a doctor profile identified by doctor ID.")
+    public ResponseEntity<DoctorResponseDTO> updateDoctor(@PathVariable String doctorId, @RequestBody DoctorRequestDTO doctorDTO) {
+        DoctorResponseDTO updatedDoctor = doctorService.updateDoctor(doctorId, doctorDTO);
+        return ResponseEntity.ok(updatedDoctor);
     }
 
-    @GetMapping("/{id}")
-    public Doctor getDoctorById(@PathVariable int id) {
-        return doctorService.getDoctorById(id);
+    @GetMapping("/{doctorId}")
+    @Operation(summary = "Get Doctor profile by ID", description = "Retrieves the full doctor profile using the doctor ID.")
+    public ResponseEntity<DoctorResponseDTO> getDoctorById(@PathVariable String doctorId) {
+        DoctorResponseDTO doctor = doctorService.getDoctorByEmailId(doctorId);
+        return ResponseEntity.ok(doctor);
     }
-    
+
     @GetMapping("/specialization/{specialization}")
-    public List<Doctor> getDoctorsBySpecialization(@PathVariable String specialization) {
-        return doctorService.getDoctorsBySpecialization(specialization);
+    @Operation(summary = "Get Doctors by Specialization", description = "Retrieves a list of doctors based on their specialization.")
+    public ResponseEntity<List<DoctorResponseDTO>> getDoctorsBySpecialization(@PathVariable String specialization) {
+        return ResponseEntity.ok(doctorService.getDoctorsBySpecialization(specialization));
     }
 
     @GetMapping("/available/{day}")
-    public List<Doctor> getDoctorsByAvailableDay(@PathVariable String day) {
-        return doctorService.getDoctorsByAvailableDay(day);
+    @Operation(summary = "Get Doctors by Available Day", description = "Retrieves a list of doctors available on a specific day.")
+    public ResponseEntity<List<DoctorResponseDTO>> getDoctorsByAvailableDay(@PathVariable String day) {
+        return ResponseEntity.ok(doctorService.getDoctorsByAvailableDay(day));
     }
 
     @GetMapping("/license/{licenseNo}")
-    public Doctor getDoctorByLicenseNo(@PathVariable String licenseNo) {
-        return doctorService.getDoctorByLicenseNo(licenseNo);
+    @Operation(summary = "Get Doctor by License Number", description = "Retrieves a single doctor profile using their unique license number.")
+    public ResponseEntity<DoctorResponseDTO> getDoctorByLicenseNo(@PathVariable String licenseNo) {
+        return ResponseEntity.ok(doctorService.getDoctorByLicenseNo(licenseNo));
     }
 }

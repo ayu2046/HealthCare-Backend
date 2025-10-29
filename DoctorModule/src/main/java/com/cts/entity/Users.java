@@ -1,23 +1,35 @@
 package com.cts.entity;
  
+import java.time.LocalDate;
+
+import com.cts.dto.UserRole;
+
 import jakarta.persistence.Column;
-import jakarta.persistence.DiscriminatorColumn;
-import jakarta.persistence.DiscriminatorType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
-import jakarta.persistence.Inheritance;
-import jakarta.persistence.InheritanceType;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
  
 @Entity
-//@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-//@DiscriminatorColumn(name="user_type",discriminatorType = DiscriminatorType.STRING)
 @Table(name="users")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
 public class Users {
-	@Id
-	@Column(name="email_id",nullable = false)
+@Id
+@Column(name="email_id",nullable = false)
 private String emailId;
 private String password;
+
+@Enumerated(EnumType.STRING)
+    private UserRole userRole;
+
 private String name;
 private String dateOfBirth;
 private String gender;
@@ -25,6 +37,7 @@ private String phoneNumber;
 private String address;
 private String avatar;
 private boolean status;
+private LocalDate registeredOn = LocalDate.now();
 public String getEmailId() {
 	return emailId;
 }
@@ -36,6 +49,12 @@ public String getPassword() {
 }
 public void setPassword(String password) {
 	this.password = password;
+}
+public UserRole getUserRole() {
+	return userRole;
+}
+public void setUserRole(UserRole doctor) {
+	this.userRole = doctor;
 }
 public String getName() {
 	return name;
@@ -79,7 +98,13 @@ public boolean isStatus() {
 public void setStatus(boolean status) {
 	this.status = status;
 }
+public LocalDate getRegisteredOn() {
+	return registeredOn;
+}
+public void setRegisteredOn(LocalDate registeredOn) {
+	this.registeredOn = registeredOn;
+}
+
  
 }
- 
  

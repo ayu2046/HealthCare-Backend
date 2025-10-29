@@ -1,0 +1,1 @@
+2025-10-23 14:03:37 INFO  [main] o.s.t.c.s.AnnotationConfigContextLoaderUtils:83 - Could not detect default configuration classes for test class [com.example.demo.UserModuleApplicationTests]: UserModuleApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.

@@ -20,8 +20,7 @@ public ResponseEntity<String>handlePatientNotFoundException(PatientNotFoundExcep
 	return new ResponseEntity<String>(ex.getMessage(),HttpStatus.NOT_FOUND);
 }
 @ExceptionHandler(MethodArgumentNotValidException.class)
-protected ResponseEntity<Object> handleMethodArgumentNotValidException(
-        MethodArgumentNotValidException ex) {
+protected ResponseEntity<Object> handleMethodArgumentNotValidException(MethodArgumentNotValidException ex) {
          
     Map<String, String> errors = new LinkedHashMap<String, String>();
     ex.getBindingResult().getFieldErrors().forEach(error -> errors.put(error.getField(), error.getDefaultMessage()));

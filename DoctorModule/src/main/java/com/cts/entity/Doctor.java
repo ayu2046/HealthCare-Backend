@@ -8,9 +8,15 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
  
 @Entity
 //@DiscriminatorValue("DOC")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Doctor{
 @Id
 @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,18 +31,11 @@ private String endTime;
 @OneToOne
 @JoinColumn(name="email_id")
 private Users user;
- 
 public int getId() {
 	return id;
 }
 public void setId(int id) {
 	this.id = id;
-}
-public Users getUser() {
-	return user;
-}
-public void setUser(Users user) {
-	this.user = user;
 }
 public int getFee() {
 	return fee;
@@ -80,9 +79,14 @@ public String getEndTime() {
 public void setEndTime(String endTime) {
 	this.endTime = endTime;
 }
+public Users getUser() {
+	return user;
+}
+public void setUser(Users user) {
+	this.user = user;
+}
 
 
- 
 }
  
  
