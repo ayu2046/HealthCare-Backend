@@ -41,7 +41,6 @@ public class DoctorServiceImpl implements DoctorService {
 		TokenValidationResponse validateResponse = userClient.validateToken(authHeader);
 		String emailId = validateResponse.getEmailId();
 		logger.info("Attempting to save doctor for email: {}", emailId);
-//		System.out.println(emailId + "saving");
 
 		if (!validateResponse.isValid() || !validateResponse.getUserRole().equals(UserRole.DOCTOR))
 			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid token");

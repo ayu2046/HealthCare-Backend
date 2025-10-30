@@ -6,9 +6,8 @@ import com.cts.entity.Patient;
 
 public interface PatientRepository extends JpaRepository<Patient, Long> {
 
-	boolean existsByUser_EmailId(String emailId);
+    // Use this if Patient has a direct emailId field
+    boolean existsByEmailId(String emailId);
 
-	Patient findByEmailId(String emailId);
-
-//	Patient findByUser(Users patientUser);
+    Patient findByEmailId(String emailId);
 }

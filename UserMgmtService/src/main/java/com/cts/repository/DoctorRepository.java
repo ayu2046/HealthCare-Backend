@@ -18,7 +18,7 @@ public interface DoctorRepository extends JpaRepository<Doctor, Integer> {
     @Query("SELECT d FROM Doctor d WHERE d.licenseNo = ?1")
     Doctor findByLicenseNo(String licenseNo);
     
-    @Query("SELECT d FROM Doctor d WHERE d.user.emailId = ?1")
+    @Query("SELECT d FROM Doctor d WHERE d.emailId = ?1")
     Optional<Doctor> findByUserEmailId(String emailId);
 
 	Optional<Doctor> findById(long doctorId);

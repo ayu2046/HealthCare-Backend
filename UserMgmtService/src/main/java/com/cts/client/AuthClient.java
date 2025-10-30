@@ -13,7 +13,11 @@ public interface AuthClient {
 	@GetMapping("/app1/api/v1/user/validate-token")
     public TokenValidationResponse validateToken(@RequestHeader("Authorization") String authHeader);
 	
+//
+//    @GetMapping("/app1/api/v1/user/{email}")
+//    UserResponse getUserByEmail(@PathVariable("email") String email);
+    
+    @GetMapping("/app1/api/v1/user/{email}")
+    UserResponse getUserByEmail(@PathVariable("email") String email, @RequestHeader("Authorization") String authHeader);
 
-    @GetMapping("/app1/api/v1/user/email/{email}")
-    UserResponse getUserByEmail(@PathVariable("email") String email);
 }

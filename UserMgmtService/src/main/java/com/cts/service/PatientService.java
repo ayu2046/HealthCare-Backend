@@ -9,7 +9,7 @@ public interface PatientService {
    
     List<Patient> getAllPatients();
     Patient getPatientById(long id);
-    Patient updatePatient(Patient patient, long id);
+    Patient updatePatient(Patient patient, long id, String authHeader);
 	PatientDTO addPatient(PatientDTO dto, String authHeader);
 }
 

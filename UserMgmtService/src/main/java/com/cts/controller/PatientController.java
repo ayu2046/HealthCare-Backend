@@ -56,8 +56,12 @@ public class PatientController {
 
     @PutMapping("{id}")
     @Operation(summary = "Update the Patient", description = "Returns the updated patient")
-    public ResponseEntity<?> updatePatient(@RequestBody Patient patient, @PathVariable long id) {
-        Patient updated = pService.updatePatient(patient, id);
+    public ResponseEntity<?> updatePatient(
+            @RequestBody Patient patient,
+            @PathVariable long id,
+            @RequestHeader("Authorization") String authHeader) {
+
+        Patient updated = pService.updatePatient(patient, id, authHeader);
         if (updated != null) {
             return new ResponseEntity<>(updated, HttpStatus.OK);
         } else {
