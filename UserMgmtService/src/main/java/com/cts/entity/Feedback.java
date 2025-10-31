@@ -1,5 +1,7 @@
  package com.cts.entity;
  
+import java.time.LocalDate;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -26,6 +28,45 @@ public class Feedback {
 	@ManyToOne
 	@JoinColumn(name="demail_id")
 	private Doctor doctor;
+	private LocalDate feedbackDate;
+	
+	public LocalDate getFeedbackDate() {
+		return feedbackDate;
+	}
+	public void setFeedbackDate(LocalDate feedbackDate) {
+		this.feedbackDate = feedbackDate;
+	}
+	public int getId() {
+		return id;
+	}
+	public void setId(int id) {
+		this.id = id;
+	}
+	public String getNotes() {
+		return notes;
+	}
+	public void setNotes(String notes) {
+		this.notes = notes;
+	}
+	public int getRating() {
+		return rating;
+	}
+	public void setRating(int rating) {
+		this.rating = rating;
+	}
+	public Patient getPatient() {
+		return patient;
+	}
+	public void setPatient(Patient patient) {
+		this.patient = patient;
+	}
+	public Doctor getDoctor() {
+		return doctor;
+	}
+	public void setDoctor(Doctor doctor) {
+		this.doctor = doctor;
+	}
+	
 }
  
  
