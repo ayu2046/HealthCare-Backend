@@ -1,6 +1,4 @@
 package com.cts.controller;
-
-import com.cts.client.AuthClient;
 import com.cts.dto.DoctorRequestDTO;
 import com.cts.dto.DoctorResponseDTO;
 import com.cts.service.DoctorService;

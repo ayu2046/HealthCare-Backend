@@ -1,0 +1,132 @@
+package com.cts.service.impl;
+
+import com.cts.client.AuthClient;
+import com.cts.client.UserClient;
+import com.cts.dto.AppointmentDTO;
+import com.cts.dto.DoctorResponseDTO;
+import com.cts.dto.Patient;
+import com.cts.dto.TokenValidationResponse;
+import com.cts.dto.UserRole;
+import com.cts.entity.Appointment;
+import com.cts.repository.AppointmentRepository;
+import com.cts.service.AppointmentService;
+
+import java.util.Arrays;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+@Service
+public class AppointmentServiceImpl implements AppointmentService {
+
+    private final AppointmentRepository appointmentRepository;
+    private final AuthClient authClient;
+    private final UserClient userClient;
+
+    public AppointmentServiceImpl(AppointmentRepository appointmentRepository, UserClient userClient, AuthClient authClient) {
+		this.appointmentRepository = appointmentRepository;
+		this.authClient = authClient;
+		this.userClient = userClient;
+	}
+
+
+	@Override
+    public AppointmentDTO bookAppointment(AppointmentDTO dto, String authHeader) {
+		TokenValidationResponse authClientResponse = authClient.validateToken(authHeader);
+		
+		if (!authClientResponse.isValid())
+			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid token");
+
+		if (!authClientResponse.getUserRole().equals(UserRole.PATIENT))
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Access denied");
+		
+		DoctorResponseDTO doctorUser = userClient.getDoctorById(dto.getDoctorId(), authHeader);
+		Patient patientUser = userClient.getPatientById(dto.getPatientId(), authHeader);
+		
+        if (doctorUser == null || patientUser == null) {
+            throw new IllegalArgumentException("Doctor or Patient user not found.");
+        }
+
+        // Check doctor's availability
+        String requestedDay = dto.getAppointmentDate().getDayOfWeek().name(); // e.g., "MONDAY"
+        String availableDays = doctorUser.getAvailableDays(); // e.g., "Monday,Wednesday,Friday"
+
+        boolean isAvailable = Arrays.stream(availableDays.split(","))
+            .map(String::trim)
+            .map(String::toUpperCase)
+            .anyMatch(day -> day.equals(requestedDay));
+
+        if (!isAvailable) {
+            throw new IllegalArgumentException("Doctor is not available on " + requestedDay);
+        }
+
+        // Save appointment
+        Appointment appointment = new Appointment();
+        appointment.setAppointmentDate(dto.getAppointmentDate());
+        appointment.setTimeSlot(dto.getTimeSlot());
+        appointment.setAppointmentType(dto.getAppointmentType());
+        appointment.setSymptoms(dto.getSymptoms());
+        appointment.setAdditionalNotes(dto.getAdditionalNotes());
+
+        Appointment saved = appointmentRepository.save(appointment);
+
+        AppointmentDTO response = new AppointmentDTO();
+        response.setId(saved.getId());
+        response.setAppointmentDate(saved.getAppointmentDate());
+        response.setTimeSlot(saved.getTimeSlot());
+        response.setAppointmentType(saved.getAppointmentType());
+        response.setSymptoms(saved.getSymptoms());
+        response.setAdditionalNotes(saved.getAdditionalNotes());
+
+        return response;
+    }
+
+
+    @Override
+    public Appointment getAppointmentById(long id, String authHeader) {
+    	
+    	TokenValidationResponse authClientResponse = authClient.validateToken(authHeader);
+    	
+    	
+		
+		if (!authClientResponse.isValid())
+			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid token");
+		
+		Appointment appointment = appointmentRepository.findById(id)
+		        .orElseThrow(() -> new RuntimeException("Appointment not found with ID: " + id));
+		
+		DoctorResponseDTO doctorUser = userClient.getDoctorById(appointment.getDoctorId(), authHeader);
+		Patient patientUser = userClient.getPatientById(appointment.getPatientId(), authHeader);
+		
+		
+
+		if (!authClientResponse.getEmailId().equals(doctorUser.getEmailId()) || !authClientResponse.getEmailId().equals(patientUser.getEmailId()))
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Access denied");
+		
+        return appointment;
+    }
+
+    @Override
+    public Appointment updateAppointment(long id, Appointment updatedAppointment, String authHeader) {
+    	
+     TokenValidationResponse authClientResponse = authClient.validateToken(authHeader);
+		
+		if (!authClientResponse.isValid())
+			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid token");
+		
+		Appointment appointment = appointmentRepository.findById(id)
+		        .orElseThrow(() -> new RuntimeException("Appointment not found with ID: " + id));
+        Appointment existing = appointmentRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Appointment not found with ID: " + id));
+
+        existing.setAppointmentDate(updatedAppointment.getAppointmentDate());
+        existing.setTimeSlot(updatedAppointment.getTimeSlot());
+        existing.setAppointmentType(updatedAppointment.getAppointmentType());
+        existing.setSymptoms(updatedAppointment.getSymptoms());
+        existing.setAdditionalNotes(updatedAppointment.getAdditionalNotes());
+
+
+        return appointmentRepository.save(existing);
+    }
+
+}
