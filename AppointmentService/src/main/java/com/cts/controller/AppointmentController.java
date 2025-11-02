@@ -1,9 +1,11 @@
 package com.cts.controller;
 
 import com.cts.dto.AppointmentDTO;
+import com.cts.dto.AppointmentResponseDTO;
 import com.cts.entity.Appointment;
 import com.cts.service.AppointmentService;
 
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
@@ -15,9 +17,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @Tag(name = "APPOINTMENT MODULE", description = "Operations related to appointment")
-@RequestMapping("/appointments")
+@RequestMapping("api/v1/appointments")
 public class AppointmentController {
 
     @Autowired
@@ -54,5 +58,26 @@ public class AppointmentController {
                                                          @RequestBody Appointment updatedAppointment, @RequestHeader("Authorization") String authHeader) {
         Appointment appointment = appointmentService.updateAppointment(id, updatedAppointment, authHeader);
         return ResponseEntity.ok(appointment);
+    }
+
+    @GetMapping
+    @Operation(summary = "Get All Appointments")
+    public ResponseEntity<List<AppointmentResponseDTO>> getAllAppointments(@RequestHeader("Authorization") String authHeader) {
+        List<AppointmentResponseDTO> appointments = appointmentService.getAllAppointments(authHeader);
+        return ResponseEntity.ok(appointments);
+    }
+
+    @DeleteMapping("/{id}")
+    @Operation(summary = "Delete Appointment by ID")
+    public ResponseEntity<String> deleteAppointment(@PathVariable long id,
+                                                    @RequestHeader("Authorization") String authHeader) {
+        try {
+            appointmentService.deleteAppointmentById(id, authHeader);
+            return ResponseEntity.ok("Appointment deleted successfully.");
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Appointment not found.");
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Unexpected error occurred.");
+        }
     }
 }

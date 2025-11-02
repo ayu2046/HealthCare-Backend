@@ -2,16 +2,16 @@ package com.cts.service.impl;
 
 import com.cts.client.AuthClient;
 import com.cts.client.UserClient;
-import com.cts.dto.AppointmentDTO;
-import com.cts.dto.DoctorResponseDTO;
-import com.cts.dto.Patient;
-import com.cts.dto.TokenValidationResponse;
-import com.cts.dto.UserRole;
+import com.cts.dto.*;
 import com.cts.entity.Appointment;
+import com.cts.mapper.AppointmentMapper;
 import com.cts.repository.AppointmentRepository;
 import com.cts.service.AppointmentService;
 
 import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -19,14 +19,16 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class AppointmentServiceImpl implements AppointmentService {
 
+    private AppointmentMapper appointmentMapper;
     private final AppointmentRepository appointmentRepository;
     private final AuthClient authClient;
     private final UserClient userClient;
 
-    public AppointmentServiceImpl(AppointmentRepository appointmentRepository, UserClient userClient, AuthClient authClient) {
+    public AppointmentServiceImpl(AppointmentRepository appointmentRepository, UserClient userClient, AuthClient authClient, AppointmentMapper appointmentMapper) {
 		this.appointmentRepository = appointmentRepository;
 		this.authClient = authClient;
 		this.userClient = userClient;
+        this.appointmentMapper = appointmentMapper;
 	}
 
 
@@ -128,6 +130,39 @@ public class AppointmentServiceImpl implements AppointmentService {
 
 
         return appointmentRepository.save(existing);
+    }
+
+    @Override
+    public List<AppointmentResponseDTO> getAllAppointments(String authHeader) {
+        TokenValidationResponse authClientResponse = authClient.validateToken(authHeader);
+
+        if (!authClientResponse.isValid())
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid token");
+
+        List<Appointment> appointments = appointmentRepository.findAll();
+
+        return appointments.stream()
+                .map(appointment -> {
+                    AppointmentResponseDTO dto = appointmentMapper.toResponseDTO(appointment);
+                    DoctorResponseDTO doctor = userClient.getDoctorById(appointment.getDoctorId(), authHeader);
+                    Patient patient = userClient.getPatientById(appointment.getPatientId(), authHeader);
+
+                    return dto;
+                })
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public void deleteAppointmentById(long id, String authHeader) {
+        TokenValidationResponse authClientResponse = authClient.validateToken(authHeader);
+
+        if (!authClientResponse.isValid())
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid token");
+
+        Appointment appointment = appointmentRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Appointment not found with ID: " + id));
+
+        appointmentRepository.delete(appointment);
     }
 
 }
