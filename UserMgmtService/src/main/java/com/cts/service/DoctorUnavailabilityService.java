@@ -1,12 +1,13 @@
 package com.cts.service;
 
-import com.cts.dto.DoctorUnavailabilityDTO;
+import com.cts.dto.DoctorUnavailabilityRequestDTO;
+import com.cts.dto.DoctorUnavailabilityResponseDTO;
 
 import java.util.List;
 
 public interface DoctorUnavailabilityService {
 
-    DoctorUnavailabilityDTO declareUnavailabilityForNextWeek(int doctorId, DoctorUnavailabilityDTO requestDto);
+    DoctorUnavailabilityResponseDTO declareUnavailabilityForNextWeek(int doctorId, DoctorUnavailabilityRequestDTO requestDto);
 
-    List<DoctorUnavailabilityDTO> getUnavailabilityByDoctorId(int doctorId);
+    List<DoctorUnavailabilityResponseDTO> getUnavailabilityByDoctorId(int doctorId);
 }

@@ -1,12 +1,12 @@
 package com.cts.dto;
 
-public class PatientDTO {
+public class PatientRequestDTO {
     private String bloodType;
     private String emergencyContact;
     private String medicalHistory;
     private String allergies;
     private String homeAddress;
-    private String emailId; // Only emailId, no userType
+    private String emailId;
 
     // Getters and Setters
     public String getBloodType() {

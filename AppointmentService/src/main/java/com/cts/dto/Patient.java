@@ -1,7 +1,5 @@
 package com.cts.dto;
 
-import jakarta.persistence.*;
-
 public class Patient {
     
     private long id;

@@ -1,5 +1,8 @@
 package com.cts.entity;
 
+import java.time.LocalDate;
+
+
 import jakarta.persistence.*;
 
 @Entity
@@ -15,12 +18,19 @@ public class Patient {
     private String allergies;
     private String homeAddress;
     private String emailId;
+    private LocalDate CreatedAt;
 
     
 	// Getters and setters
     
-    public Long getId() { return id; }
-    public String getEmailId() {
+	public Long getId() { return id; }
+    public LocalDate getCreatedAt() {
+		return CreatedAt;
+	}
+	public void setCreatedAt(LocalDate createdAt) {
+		CreatedAt = createdAt;
+	}
+	public String getEmailId() {
 		return emailId;
 	}
 	public void setEmailId(String emailId) {
@@ -42,6 +52,6 @@ public class Patient {
 
     public String getHomeAddress() { return homeAddress; }
     public void setHomeAddress(String homeAddress) { this.homeAddress = homeAddress; }
-
+	
 
 }

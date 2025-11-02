@@ -1,28 +1,42 @@
 package com.cts.mapper;
 
-import com.cts.dto.DoctorUnavailabilityDTO;
+import com.cts.dto.DoctorUnavailabilityRequestDTO;
+import com.cts.dto.DoctorUnavailabilityResponseDTO;
 import com.cts.entity.Doctor;
 import com.cts.entity.DoctorUnavailability;
 
-public class DoctorUnavailabilityMapper {
+import java.time.LocalDateTime;
 
-    public static DoctorUnavailability toEntity(DoctorUnavailabilityDTO dto, Doctor doctor) {
+public class DoctorUnavailabilityMapper implements GenericMapper<DoctorUnavailabilityResponseDTO, DoctorUnavailability> {
+
+    // Used when converting request DTO to entity
+    public static DoctorUnavailability toEntity(DoctorUnavailabilityRequestDTO dto, Doctor doctor) {
         DoctorUnavailability entity = new DoctorUnavailability();
-        entity.setId(dto.getId());
         entity.setDate(dto.getDate());
         entity.setReason(dto.getReason());
         entity.setDoctor(doctor);
-        entity.setCreatedAt(dto.getCreatedAt() != null ? dto.getCreatedAt() : entity.getCreatedAt());
+        entity.setCreatedAt(LocalDateTime.now());
         return entity;
     }
 
-    public static DoctorUnavailabilityDTO toDTO(DoctorUnavailability entity) {
-        DoctorUnavailabilityDTO dto = new DoctorUnavailabilityDTO();
+    // Used when converting entity to response DTO
+    public static DoctorUnavailabilityResponseDTO toResponseDTO(DoctorUnavailability entity) {
+        DoctorUnavailabilityResponseDTO dto = new DoctorUnavailabilityResponseDTO();
         dto.setId(entity.getId());
         dto.setDate(entity.getDate());
         dto.setReason(entity.getReason());
         dto.setDoctorId(entity.getDoctor().getId());
         dto.setCreatedAt(entity.getCreatedAt());
         return dto;
+    }
+
+    @Override
+    public DoctorUnavailabilityResponseDTO toDTO(DoctorUnavailability entity) {
+        return toResponseDTO(entity);
+    }
+
+    @Override
+    public DoctorUnavailability toEntity(DoctorUnavailabilityResponseDTO dto) {
+        throw new UnsupportedOperationException("Use toEntity(DoctorUnavailabilityRequestDTO, Doctor) instead.");
     }
 }

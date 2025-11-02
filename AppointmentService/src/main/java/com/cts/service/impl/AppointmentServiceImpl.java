@@ -30,26 +30,25 @@ public class AppointmentServiceImpl implements AppointmentService {
 	}
 
 
-	@Override
+    @Override
     public AppointmentDTO bookAppointment(AppointmentDTO dto, String authHeader) {
-		TokenValidationResponse authClientResponse = authClient.validateToken(authHeader);
-		
-		if (!authClientResponse.isValid())
-			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid token");
+        TokenValidationResponse authClientResponse = authClient.validateToken(authHeader);
 
-		if (!authClientResponse.getUserRole().equals(UserRole.PATIENT))
-			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Access denied");
-		
-		DoctorResponseDTO doctorUser = userClient.getDoctorById(dto.getDoctorId(), authHeader);
-		Patient patientUser = userClient.getPatientById(dto.getPatientId(), authHeader);
-		
+        if (!authClientResponse.isValid())
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid token");
+
+        if (!authClientResponse.getUserRole().equals(UserRole.PATIENT))
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Access denied");
+
+        DoctorResponseDTO doctorUser = userClient.getDoctorById(dto.getDoctorId(), authHeader);
+        Patient patientUser = userClient.getPatientById(dto.getPatientId(), authHeader);
+
         if (doctorUser == null || patientUser == null) {
             throw new IllegalArgumentException("Doctor or Patient user not found.");
         }
 
-        // Check doctor's availability
-        String requestedDay = dto.getAppointmentDate().getDayOfWeek().name(); // e.g., "MONDAY"
-        String availableDays = doctorUser.getAvailableDays(); // e.g., "Monday,Wednesday,Friday"
+        String requestedDay = dto.getAppointmentDate().getDayOfWeek().name();
+        String availableDays = doctorUser.getAvailableDays();
 
         boolean isAvailable = Arrays.stream(availableDays.split(","))
             .map(String::trim)
@@ -60,13 +59,14 @@ public class AppointmentServiceImpl implements AppointmentService {
             throw new IllegalArgumentException("Doctor is not available on " + requestedDay);
         }
 
-        // Save appointment
         Appointment appointment = new Appointment();
         appointment.setAppointmentDate(dto.getAppointmentDate());
         appointment.setTimeSlot(dto.getTimeSlot());
         appointment.setAppointmentType(dto.getAppointmentType());
         appointment.setSymptoms(dto.getSymptoms());
         appointment.setAdditionalNotes(dto.getAdditionalNotes());
+        appointment.setDoctorId(dto.getDoctorId());
+        appointment.setPatientId(dto.getPatientId());
 
         Appointment saved = appointmentRepository.save(appointment);
 
@@ -77,10 +77,11 @@ public class AppointmentServiceImpl implements AppointmentService {
         response.setAppointmentType(saved.getAppointmentType());
         response.setSymptoms(saved.getSymptoms());
         response.setAdditionalNotes(saved.getAdditionalNotes());
+        response.setDoctorId(saved.getDoctorId());
+        response.setPatientId(saved.getPatientId());
 
         return response;
     }
-
 
     @Override
     public Appointment getAppointmentById(long id, String authHeader) {
@@ -100,7 +101,7 @@ public class AppointmentServiceImpl implements AppointmentService {
 		
 		
 
-		if (!authClientResponse.getEmailId().equals(doctorUser.getEmailId()) || !authClientResponse.getEmailId().equals(patientUser.getEmailId()))
+		if (!authClientResponse.getEmailId().equals(doctorUser.getEmailId()) && !authClientResponse.getEmailId().equals(patientUser.getEmailId()))
 			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Access denied");
 		
         return appointment;

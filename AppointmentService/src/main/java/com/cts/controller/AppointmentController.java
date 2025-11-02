@@ -5,6 +5,10 @@ import com.cts.entity.Appointment;
 import com.cts.service.AppointmentService;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -18,19 +22,23 @@ public class AppointmentController {
 
     @Autowired
     private AppointmentService appointmentService;
-
-    // Book a new appointment
+    
+    private static final Logger logger = LoggerFactory.getLogger(AppointmentController.class);
+    
     @PostMapping("/book")
-    public ResponseEntity<?> bookAppointment(@RequestBody AppointmentDTO dto, @RequestHeader("Authorization") String authHeader) {
+    public ResponseEntity<?> bookAppointment(@Valid @RequestBody AppointmentDTO dto,
+                                             @RequestHeader("Authorization") String authHeader) {
         try {
             AppointmentDTO saved = appointmentService.bookAppointment(dto, authHeader);
             return ResponseEntity.status(HttpStatus.CREATED).body(saved);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         } catch (Exception e) {
+            logger.error("Unexpected error while booking appointment", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Unexpected error occurred.");
         }
     }
+
 
 
     // Get appointment by ID

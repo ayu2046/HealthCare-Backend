@@ -13,6 +13,6 @@ public interface UserClient {
     @GetMapping("/app2/api/v1/doctors/{doctorId}")
     DoctorResponseDTO getDoctorById(@PathVariable("doctorId") int id, @RequestHeader("Authorization") String authHeader);
     
-    @GetMapping("/app2/api/v1/patients/{patientId}")
+    @GetMapping("/app2/patients/{patientId}")
     Patient getPatientById(@PathVariable("patientId") long id, @RequestHeader("Authorization") String authHeader);
 }

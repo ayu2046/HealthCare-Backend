@@ -1,22 +1,22 @@
 package com.cts.serviceimpl;
 
-import com.cts.dto.DoctorUnavailabilityDTO;
+import com.cts.dto.DoctorUnavailabilityRequestDTO;
+import com.cts.dto.DoctorUnavailabilityResponseDTO;
 import com.cts.entity.Doctor;
 import com.cts.entity.DoctorUnavailability;
-import com.cts.mapper.DoctorUnavailabilityMapper;
-import com.cts.repository.DoctorUnavailabilityRepository;
-import com.cts.repository.DoctorRepository;
-import com.cts.service.DoctorUnavailabilityService;
 import com.cts.exceptions.ResourceNotFoundException;
+import com.cts.mapper.DoctorUnavailabilityMapper;
+import com.cts.repository.DoctorRepository;
+import com.cts.repository.DoctorUnavailabilityRepository;
+import com.cts.service.DoctorUnavailabilityService;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
+
 import java.util.stream.Collectors;
 
 @Service
@@ -24,23 +24,28 @@ public class DoctorUnavailabilityServiceImpl implements DoctorUnavailabilityServ
 
     private static final Logger logger = LoggerFactory.getLogger(DoctorUnavailabilityServiceImpl.class);
 
-    @Autowired
-    private DoctorRepository doctorRepository;
+    private final DoctorRepository doctorRepository;
+    private final DoctorUnavailabilityRepository unavailabilityRepo;
+    private final DoctorUnavailabilityMapper mapper;
 
-    @Autowired
-    private DoctorUnavailabilityRepository unavailabilityRepo;
+    public DoctorUnavailabilityServiceImpl(
+            DoctorRepository doctorRepository,
+            DoctorUnavailabilityRepository unavailabilityRepo) {
+        this.doctorRepository = doctorRepository;
+        this.unavailabilityRepo = unavailabilityRepo;
+        this.mapper = new DoctorUnavailabilityMapper(); // instantiate generic mapper
+    }
 
     @Override
-    public DoctorUnavailabilityDTO declareUnavailabilityForNextWeek(int doctorId, DoctorUnavailabilityDTO requestDto) {
+    public DoctorUnavailabilityResponseDTO declareUnavailabilityForNextWeek(int doctorId, DoctorUnavailabilityRequestDTO requestDto) {
         logger.info("Declaring unavailability for doctor with ID: {}", doctorId);
 
-        Optional<Doctor> optionalDoctor = doctorRepository.findById((long) doctorId);
-        if (optionalDoctor.isEmpty()) {
-            logger.error("Doctor not found with ID: {}", doctorId);
-            throw new ResourceNotFoundException("Doctor not found with ID: " + doctorId);
-        }
+        Doctor doctor = doctorRepository.findById((long) doctorId)
+                .orElseThrow(() -> {
+                    logger.error("Doctor not found with ID: {}", doctorId);
+                    return new ResourceNotFoundException("Doctor not found with ID: " + doctorId);
+                });
 
-        Doctor doctor = optionalDoctor.get();
         LocalDate today = LocalDate.now();
         LocalDate nextWeekStart = today.plusWeeks(1).with(java.time.DayOfWeek.MONDAY);
         LocalDate nextWeekEnd = nextWeekStart.plusDays(6);
@@ -51,18 +56,24 @@ public class DoctorUnavailabilityServiceImpl implements DoctorUnavailabilityServ
         }
 
         DoctorUnavailability entity = DoctorUnavailabilityMapper.toEntity(requestDto, doctor);
-        DoctorUnavailability savedEntity = unavailabilityRepo.save(entity);
-        logger.info("Unavailability saved for doctor ID: {}", doctor.getId());
+        DoctorUnavailability savedEntity = null;
+		try {
+			savedEntity = unavailabilityRepo.save(entity);
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+        logger.info("Unavailability saved for doctor ID: {}", doctorId);
 
-        return DoctorUnavailabilityMapper.toDTO(savedEntity);
+        return mapper.toDTO(savedEntity);
     }
 
     @Override
-    public List<DoctorUnavailabilityDTO> getUnavailabilityByDoctorId(int doctorId) {
+    public List<DoctorUnavailabilityResponseDTO> getUnavailabilityByDoctorId(int doctorId) {
         logger.info("Fetching unavailability for doctor with ID: {}", doctorId);
         List<DoctorUnavailability> entities = unavailabilityRepo.findByDoctor_Id((long) doctorId);
         return entities.stream()
-                .map(DoctorUnavailabilityMapper::toDTO)
+                .map(mapper::toDTO)
                 .collect(Collectors.toList());
     }
 }

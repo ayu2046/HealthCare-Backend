@@ -2,11 +2,6 @@ package com.cts.dto;
 
 import java.time.LocalDate;
 
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
-
 public class FeedbackResponseDTO {
 	private int id;
 	private String notes;
